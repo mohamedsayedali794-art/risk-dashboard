@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx ng build --configuration production --base-href /Corporate-dashboard/
+      - run: npx ng build --configuration production --base-href /risk-dashboard/
       - name: SPA fallback
         id: out
         run: |
