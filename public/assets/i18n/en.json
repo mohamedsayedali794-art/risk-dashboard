@@ -1,0 +1,153 @@
+{
+      "LOGIN": {
+    "WELCOME_BACK": "Welcome back",
+    "SUBTITLE": "Sign in to access your workspace.",
+    "WORK_EMAIL": "Work email",
+    "EMAIL_PLACEHOLDER": "name@company.com",
+    "PASSWORD": "Password",
+    "PASSWORD_PLACEHOLDER": "Enter your password",
+    "FORGOT_PASSWORD": "Forgot password?",
+    "REMEMBER_ME": "Remember me",
+    "SIGN_IN": "Sign in",
+    "SECURITY_NOTICE": "Your account is protected. Only authorized employees can access the client request workspace.",
+    "LANGUAGE_ENGLISH": "English",
+    "LANGUAGE_ARABIC": "Arabic"
+  },
+
+   "COMMON": {
+    "SEARCH_PLACEHOLDER": "Search clients...",
+    "ALL_STATUSES": "All Statuses",
+    "VIEW_DETAILS": "View Details",
+    "PREV": "Prev",
+    "NEXT": "Next",
+    "NO_DATA": "No data available",
+    "UNKNOWN": "Unknown"
+  },
+  "PENDING": {
+    "TITLE": "Client Requests",
+    "SUBTITLE": "Manage and review pending client requests.",
+    "BADGE": "Pending Review",
+    "CARDS": {
+      "ALL": "All Pending",
+      "ALL_HINT": "Awaiting action",
+      "ON_CLIENT": "Pending On Clients",
+      "ON_CLIENT_HINT": "Currently being reviewed",
+      "ON_RISK": "Pending On Risk",
+      "ON_RISK_HINT": "Recently submitted"
+    },
+    "TABLE": {
+      "TITLE": "All Pending Requests",
+      "SUBTITLE": "Review client details and manage requests.",
+      "REQUEST_ID": "Request ID",
+      "CLIENT": "Client",
+      "LAST_ACTION_BY": "Last Action By",
+      "SUBMITTED_DATE": "pending Date",
+      "STATUS": "Status",
+      "ACTION": "Action"
+    },
+    "PAGINATION": {
+      "SUMMARY": "Page {{page}} of {{pages}} — {{count}} requests",
+      "SHOWING": "Showing requests"
+    },
+    "FOOTER": "Client Request Management"
+  },
+  "STATUS": {
+    "PENDING_ON_CLIENT": "Pending on Client",
+    "PENDING_ON_RISK": "Pending on Risk"
+  },
+   "CLIENT_DETAILS": {
+    "BACK_TO_LIST": "Back to list",
+    "TITLE": "Client Details",
+    "SUBTITLE": "Review client information and ask questions about this request.",
+
+    "CLIENT_INFORMATION": "Client Information",
+    "HISTORY": "History",
+
+    "CLIENT_NAME": "Client Name",
+    "REQUEST_ID": "Request ID",
+    "NATIONAL_ID": "National ID",
+    "FORM_LIMIT": "Form Limit",
+    "STATUS": "Status",
+    "NATIONAL_ID_FRONT_IMG": "National ID Front Image",
+
+    "PENDING_RISK": "Pending Risk",
+    "DOCUMENT": "Document",
+    "UPDATED_AT": "Updated At",
+    "DETAILS": "Details",
+    "ADD_NOTE": "Add Note",
+    "ADD_QUESTION": "Add Question"
+  },
+   "QUESTIONNAIRE": {
+    "TITLE": "Questionnaire",
+    "ADD_NOTE": "Add Note",
+    "IMAGES": "Images",
+    "UPDATED_AT": "Updated At",
+    "UPLOAD_STATUS_NAME": "Upload Status Name",
+    "NOTES": "Notes",
+    "DOCUMENT_NAME": "Document Name",
+    "VIEW": "View"
+  },
+   "ADD_QUESTION": {
+    "OPEN_BUTTON": "Add Question",
+    "TITLE": "Add Custom Question",
+    "SUBTITLE": "Create a question for this client.",
+   
+      "QUESTION_TEXT": "Question Text",
+      "ANSWER_TYPE": "Answer Type",
+      "ANSWER_TEXT": "Answer Text",
+      "WEIGHT": "Weight"
+    },
+    "PLACEHOLDERS": {
+      "QUESTION_TEXT": "Enter the question...",
+      "ANSWER_TYPE": "Select answer type...",
+      "ANSWER_TEXT": "e.g. Upload",
+      "DOC_NAME": "e.g. Salary Slip",
+      "DOC_DESCRIPTION": "Short description"
+    },
+    "DOCUMENT_TYPE": {
+      "TITLE": "Document Type",
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "REQUIRED": "Required document"
+    },
+    "ERRORS": {
+      "QUESTION_TEXT_REQUIRED": "Question text is required.",
+      "ANSWER_TYPE_REQUIRED": "Answer type is required.",
+      "ANSWER_TEXT_REQUIRED": "Answer text is required.",
+      "DOC_NAME_REQUIRED": "Document name is required.",
+      "DOC_DESCRIPTION_REQUIRED": "Document description is required.",
+      "SAVE_FAILED": "Could not save the question. Please try again."
+    },
+    "ACTIONS": {
+      "SAVE": "Save Question",
+      "SAVING": "Saving...",
+      "CANCEL": "Cancel",
+      "CLOSE": "Close",
+      "SUCCESS": "Question added successfully."
+    },
+    "ADD_NOTE": {
+    "TITLE": "Add Note",
+    "SUBTITLE": "Add a note and update the client status.",
+    "FIELDS": {
+      "NOTE": "Note",
+      "STATUS": "Status",
+      "ONBOARDING_ID": "Onboarding ID"
+    },
+    "PLACEHOLDERS": {
+      "NOTE": "Write your note here...",
+      "STATUS": "Select Status"
+    },
+    "ERRORS": {
+      "NOTE_REQUIRED": "Note is required.",
+      "STATUS_REQUIRED": "Please select a status.",
+      "SAVE_FAILED": "Could not add the note. Please try again."
+    },
+    "ACTIONS": {
+      "ADD": "Add Note",
+      "ADDING": "Adding...",
+      "CANCEL": "Cancel",
+      "CLOSE": "Close"
+    },
+    "SUCCESS": "Note added successfully."
+  }
+  }

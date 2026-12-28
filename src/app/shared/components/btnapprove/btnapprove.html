@@ -1,0 +1,373 @@
+<div
+  class="rounded-xl border container  w-[450px] border-gray-200 bg-white shadow-sm overflow-hidden"
+>
+  <!-- Header -->
+  <div class="border-b border-gray-200 px-5 py-4">
+    <h2 class="text-base font-semibold text-gray-900">Request Actions</h2>
+
+    <p class="mt-1 text-sm text-gray-500">Complete required reviews before deciding.</p>
+  </div>
+
+  <!-- Actions -->
+  <div class="space-y-2.5 mx-auto grid grid-cols-1 gap-3 sm:grid-cols-1 w-[400px] p-4">
+    <!-- Internal Note -->
+    <!-- <button
+      type="button"
+      class="flex cursor-pointer w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50"
+    >
+      <span>▤</span>
+      <span>View recentActions</span>
+    </button> -->
+    <!-- Ask Client -->
+    <button
+      type="button"
+      (click)="openAddQuestion()"
+      class="flex cursor-pointer w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-blue-50"
+    >
+      <span>▢</span>
+      <span>Ask Client a Question</span>
+    </button>
+
+    <!-- Approve -->
+    <div class="flex justify-around items-center">
+      <span
+        class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white p-6 transition hover:bg-emerald-700"
+        ><i class="fa-solid fa-check fa-xl mx-auto" style="color: rgb(248, 248, 249)"></i
+      ></span>
+      <button
+        type="button"
+        (click)="openAddAprove()"
+        class="flex mt-2 cursor-pointer w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+      >
+        <!-- <span>✓</span> -->
+        <span>Approve Request</span>
+      </button>
+    </div>
+
+    <!-- Reject -->
+    <div class="flex justify-around items-center">
+      <!-- <span
+        class="flex h-8 w-8 items-center justify-center rounded-full text-white p-6 bg-red-600 transition hover:bg-red-700"
+        ><i class="fa-solid fa-xmark fa-xl mx-auto" style="color: rgb(248, 248, 249)"></i
+      ></span> -->
+      <!-- <button
+        type="button"
+        (click)="openAddReject()"
+        class="mt-2 cursor-pointer flex w-full items-center justify-center rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
+      >
+        <span>Reject Request</span>
+      </button> -->
+    </div>
+  </div>
+</div>
+
+<!-- *********************************popp add question**************************************************** -->
+@if (showAddQuestion()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    (keydown.escape)="closeAddQuestion()"
+  >
+    <!-- Backdrop -->
+    <div
+      class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
+      (click)="closeAddQuestion()"
+    ></div>
+
+    <!-- Panel -->
+    <form
+      [formGroup]="formQuestion"
+      (ngSubmit)="addQuestion()"
+      class="relative flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl"
+    >
+      <!-- Header -->
+      <div class="flex items-start justify-between border-b border-slate-200 px-6 py-4">
+        <div>
+          <h2 class="text-lg font-semibold text-slate-900">
+            {{ 'ADD_QUESTION.TITLE' | translate }}
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">{{ 'ADD_QUESTION.SUBTITLE' | translate }}</p>
+        </div>
+
+        <button
+          type="button"
+          (click)="closeAddQuestion()"
+          class="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+          aria-label="Close"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 6l12 12M18 6 6 18"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 space-y-5 overflow-y-auto px-6 py-5">
+        <!-- Question text -->
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-slate-700">
+            {{ 'ADD_QUESTION.QUESTION_TEXT' | translate }} <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            formControlName="questionText"
+            placeholder="Enter the question..."
+            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-hidden placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+          />
+          <!-- @if (formQuestion.controls.questionText.touched && formQuestion.controls.questionText.invalid) {
+            <p class="mt-1 text-xs text-red-600">Question text is required.</p>
+          } -->
+        </div>
+
+        <!-- Answer type -->
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-slate-700">
+            {{ 'ADD_QUESTION.ANSWER_TYPE' | translate }} <span class="text-red-500">*</span>
+          </label>
+          <select
+            formControlName="answerType"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-hidden focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+          >
+           <option [ngValue]="null">All Statuses</option>
+
+          @for (status of answerTypeOptions; track status.value) {
+            <option [ngValue]="status.value">
+              {{ status.label }}
+            </option>
+          }
+          </select>
+          <!-- <input
+            type="number"
+            formControlName="answerType"
+            placeholder="Enter..."
+            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-hidden placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+          /> -->
+        </div>
+
+        <!-- Answer -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">{{
+              'ADD_QUESTION.ANSWER_TEXT' | translate
+            }}</label>
+            <input
+              type="text"
+              formControlName="answerText"
+              placeholder="e.g. Upload"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-hidden placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-slate-700">{{
+              'ADD_QUESTION.WEIGHT' | translate
+            }}</label>
+            <input
+              type="number"
+              min="0"
+              formControlName="weight"
+              class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-hidden focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+            />
+          </div>
+        </div>
+
+        <!-- Document type -->
+        <div
+          formGroupName="documentType"
+          class="rounded-xl border border-slate-200 bg-slate-50/60 p-4"
+        >
+          <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            {{ 'DOCUMENT_TYPE.TITLE' | translate }}
+          </p>
+
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-600">{{
+                'DOCUMENT_TYPE.NAME' | translate
+              }}</label>
+              <input
+                type="text"
+                formControlName="name"
+                placeholder="e.g. Salary Slip"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-hidden placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+              />
+            </div>
+
+            <div>
+              <label class="mb-1 block text-xs font-medium text-slate-600">{{
+                'DOCUMENT_TYPE.DESCRIPTION' | translate
+              }}</label>
+              <input
+                type="text"
+                formControlName="description"
+                placeholder="Short description"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-hidden placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+              />
+            </div>
+          </div>
+
+          <label class="mt-3 inline-flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              formControlName="isRequired"
+              class="h-4 w-4 rounded-sm border-slate-300 text-blue-600 focus:ring-blue-200"
+            />
+            {{ 'DOCUMENT_TYPE.REQUIRED' | translate }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div
+        class="flex items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4"
+      >
+        <button
+          type="button"
+          (click)="closeAddQuestion()"
+          class="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          {{ 'ACTIONS.CANCEL' | translate }}
+        </button>
+
+        <button
+          type="submit"
+          class="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {{ 'ACTIONS.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+}
+<!-- *******************************end popp question****************************************************** -->
+<!-- *******************************start popp add aprove****************************************************** -->
+@if (showAddAprove()) {
+  <!-- Overlay -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <!-- Modal -->
+    <div class="relative w-full max-w-lg rounded-xl bg-white shadow-2xl">
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-900">
+            {{ 'ADD_NOTE.TITLE' | translate }}
+          </h2>
+
+          <p class="mt-1 text-sm text-gray-500">
+            {{ 'ADD_NOTE.SUBTITLE' | translate }}
+          </p>
+        </div>
+
+        <!-- Close -->
+        <button
+          type="button"
+          (click)="closeAddAprove()"
+          class="rounded-lg cursor-pointer p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form form class="px-6 py-5" [formGroup]="formMaker" (ngSubmit)="AddTomaker()">
+        <!-- <div class="mb-5">
+         <label>
+          <input type="radio" formControlName="isApproved" [value]="true" />
+          Approve
+        </label>
+
+        <label>
+          <input type="radio" formControlName="isApproved" [value]="false" />
+          Reject
+        </label>
+       </div> -->
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            (click)="formMaker.patchValue({ isApproved: true })"
+            [class.!border-emerald-500]="formMaker.value.isApproved === true"
+            [class.!bg-emerald-50]="formMaker.value.isApproved === true"
+            [class.!text-emerald-700]="formMaker.value.isApproved === true"
+            class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-4 font-semibold text-gray-600 transition"
+          >
+            ✓ Approve
+          </button>
+
+          <button
+            type="button"
+            (click)="formMaker.patchValue({ isApproved: false })"
+            [class.!border-red-500]="formMaker.value.isApproved === false"
+            [class.!bg-red-50]="formMaker.value.isApproved === false"
+            [class.!text-red-700]="formMaker.value.isApproved === false"
+            class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-4 font-semibold text-gray-600 transition"
+          >
+            ✕ Reject
+          </button>
+        </div>
+        <div class="mb-5">
+          <label for="proposedLimit" class="mb-2 block text-sm font-medium text-gray-900">
+            proposedLimit
+          </label>
+          <input
+            type="number"
+            formControlName="proposedLimit"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2.5 text-sm text-gray-600 cursor-not-allowed"
+            placeholder="Enter proposed limit"
+          />
+        </div>
+        <!-- Note -->
+        <div class="mb-5">
+          <label for="note" class="mb-2 block text-sm font-medium text-gray-900">
+            <!-- {{ 'ADD_NOTE.FIELDS.NOTE' | translate }} -->
+            Note
+          </label>
+
+          <textarea
+            id="note"
+            rows="2"
+            formControlName="notes"
+            placeholder="ADD_NOTE.PLACEHOLDERS.NOTE"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500 resize-none"
+          >
+          </textarea>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center justify-end gap-3 border-t border-gray-200 pt-5">
+          <button
+            type="button"
+            (click)="closeAddAprove()"
+            class="rounded-lg cursor-pointer border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-100"
+          >
+            {{ 'ADD_NOTE.ACTIONS.CANCEL' | translate }}
+          </button>
+
+          <button
+            type="submit"
+            class="rounded-lg cursor-pointer bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+          >
+            {{ 'ADD_NOTE.ACTIONS.ADD' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+<!-- *******************************end popp aprove****************************************************** -->
+<!-- *******************************start popp Reject****************************************************** -->
+
+<!-- *******************************end popp Reject****************************************************** -->

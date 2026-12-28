@@ -1,0 +1,492 @@
+
+@if (formClient(); as client) {
+  <div class="min-h-screen bg-slate-50 p-4 md:p-8">
+    <a
+      routerLink="/pending-checker"
+      class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800"
+    >
+      <i class="fa-solid fa-arrow-left rtl:rotate-180"></i>
+      Back to list
+    </a>
+
+    <!-- Page Header -->
+    <div class="mb-6 mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Request Details</h1>
+        <p class="mt-1 text-sm text-slate-500">Review the action submitted by the maker.</p>
+      </div>
+      <button
+        type="button"
+        (click)="openNotechecker()"
+        class="px-5 cursor-pointer py-2.5 ms-auto rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
+      >
+        Approve
+      </button>
+    </div>
+
+    <div class="space-y-6">
+      <!-- 1) Client Information -->
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-200 px-6 py-4">
+          <h2 class="text-lg font-semibold text-slate-900">Client Information</h2>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-6 px-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Client Name</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">{{ client.clientName}}</dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+              Mobile Number
+            </dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">{{ client.mobileNumber }}</dd>
+          </div>
+          <div>
+            <p class="text-xs font-medium uppercase tracking-wider text-slate-400">
+              nationalId
+            </p>
+            <p class="mt-1 text-sm font-semibold text-slate-900">{{ client.nationalId }}</p>
+          </div>
+
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Limit Type</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">
+              {{labelLimitType [client.limitType] ?? '--' }}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+              Product Type
+            </dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">
+              {{ labelProductType[client.productType] ?? '--' }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 2) Request Action -->
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-200 px-6 py-4">
+          <h2 class="text-lg font-semibold text-slate-900">Request Action</h2>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-6 px-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Action Type</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">
+              {{ labelAction[client.actionType] }}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+              Action Status
+            </dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">
+              @switch (client.actionStatus) {
+                @case (1) {
+                  Pending
+                }
+                @default {
+                  #{{ client.actionStatus }}
+                }
+              }
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">Created Date</dt>
+            <dd class="mt-1 text-sm font-semibold text-slate-900">
+              {{ client.createdAt ? (client.createdAt | date: 'medium') : '--' }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- 3) Question Details -->
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
+  <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+    <h2 class="text-lg font-semibold text-slate-900">
+      Question Details
+    </h2>
+  </div>
+
+  @if (client.actionType === 1) {
+
+    <!-- Question Information -->
+    <dl class="grid grid-cols-1 gap-x-6 gap-y-6 px-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- Question -->
+      <div class="sm:col-span-2">
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+          Question
+        </dt>
+
+        <dd class="mt-1 text-sm font-semibold text-slate-900">
+          {{ client.addQuestionPayload?.text || '--' }}
+        </dd>
+      </div>
+
+      <!-- Arabic Question -->
+      @if (client.addQuestionPayload?.textAR) {
+
+        <div class="sm:col-span-2">
+          <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+            Question (Arabic)
+          </dt>
+
+          <dd class="mt-1 text-sm font-semibold text-slate-900">
+            {{ client.addQuestionPayload?.textAR }}
+          </dd>
+        </div>
+
+      }
+
+      <!-- Answer Type -->
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+          Answer Type
+        </dt>
+
+        <dd class="mt-1 text-sm font-semibold text-slate-900">
+
+          @switch (client.addQuestionPayload?.answerType) {
+
+            @case (1) {
+              Text
+            }
+
+            @case (2) {
+              True / False
+            }
+
+            @case (3) {
+              Choose One
+            }
+
+            @default {
+              {{ client.addQuestionPayload?.answerType || '--' }}
+            }
+
+          }
+
+        </dd>
+      </div>
+
+      <!-- Answered -->
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+          Answered
+        </dt>
+
+        <dd class="mt-1 text-sm font-semibold">
+
+          @if (client.addQuestionPayload?.answered) {
+
+            <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+              Answered
+            </span>
+
+          } @else {
+
+            <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
+              Not Answered
+            </span>
+
+          }
+
+        </dd>
+      </div>
+
+      <!-- Has Answers -->
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+          Has Answers
+        </dt>
+
+        <dd class="mt-1 text-sm font-semibold">
+
+          @if (client.addQuestionPayload?.hasAnswers) {
+            Yes
+          } @else {
+            No
+          }
+
+        </dd>
+      </div>
+
+    </dl>
+
+
+    <!-- Available Answers -->
+    @if (client.addQuestionPayload?.answers?.length) {
+
+      <div class="overflow-x-auto border-t border-slate-100">
+
+        <table class="w-full min-w-[600px] text-sm">
+
+          <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+
+            <tr>
+
+              <th class="px-6 py-3 text-center font-semibold">
+                Answer
+              </th>
+
+              <th class="px-6 py-3 text-center font-semibold">
+                Weight
+              </th>
+
+              <th class="px-6 py-3 text-center font-semibold">
+                Document
+              </th>
+
+              <th class="px-6 py-3 text-center font-semibold">
+                Required
+              </th>
+
+            </tr>
+
+          </thead>
+
+          <tbody class="divide-y divide-slate-100">
+
+            @for (
+              answer of client.addQuestionPayload?.answers ?? [];
+              track $index
+            ) {
+
+              <tr>
+
+                <!-- Answer -->
+                <td class="px-6 py-3 text-center text-slate-900">
+                  {{ answer.answerText || '--' }}
+                </td>
+
+                <!-- Weight -->
+                <td class="px-6 py-3 text-center text-slate-900">
+                  {{ answer.weight ?? '--' }}
+                </td>
+
+                <!-- Document -->
+                <td class="px-6 py-3 text-center text-slate-900">
+                  {{ answer.documentType?.name || '--' }}
+                </td>
+
+                <!-- Required -->
+                <td class="px-6 py-3 text-center">
+
+                  @if (answer.documentType?.isRequired) {
+
+                    <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                      Required
+                    </span>
+
+                  } @else {
+
+                    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                      Optional
+                    </span>
+
+                  }
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    } @else {
+
+      <div class="border-t border-slate-100 px-6 py-5 text-sm text-slate-400">
+        No answers available.
+      </div>
+
+    }
+
+  }
+
+  @else if (client.actionType === 2) {
+
+    <!-- Approve -->
+    <div class="grid grid-cols-1 gap-6 px-6 py-6 sm:grid-cols-2">
+
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+          Proposed Limit
+        </dt>
+
+        <dd class="mt-1 text-sm font-semibold text-slate-900">
+          {{ client.approvePayload?.proposedLimit ?? '--' }}
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+          Maker Notes
+        </dt>
+
+        <dd class="mt-1 text-sm font-semibold text-slate-900">
+          {{ client.approvePayload?.notes || '--' }}
+        </dd>
+      </div>
+
+    </div>
+
+  }
+
+  @else if (client.actionType === 3) {
+
+    <!-- Reject -->
+    <div class="px-6 py-6">
+
+      <dt class="text-xs font-medium uppercase tracking-wider text-slate-400">
+        Rejection Notes
+      </dt>
+
+      <dd class="mt-1 text-sm font-semibold text-slate-900">
+        {{ client.rejectPayload?.notes || '--' }}
+      </dd>
+
+    </div>
+
+  }
+
+  @else {
+
+    <div class="px-6 py-6 text-sm text-slate-400">
+      No details available.
+    </div>
+
+  }
+
+</div>
+    </div>
+  </div>
+} @else {
+  <div class="py-24 text-center text-sm text-slate-400">Loading...</div>
+}
+
+@if (showAddNoteModal) {
+  <!-- Overlay -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <!-- Modal -->
+    <div class="relative w-full max-w-lg rounded-xl bg-white shadow-2xl">
+      <!-- Header -->
+      <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-900">
+            {{ 'ADD_NOTE.TITLE' | translate }}
+          </h2>
+
+          <p class="mt-1 text-sm text-gray-500">
+            {{ 'ADD_NOTE.SUBTITLE' | translate }}
+          </p>
+        </div>
+
+        <!-- Close -->
+        <button
+          type="button"
+          (click)="closeAddNoteModal()"
+          class="rounded-lg cursor-pointer p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors"
+        >
+          <svg
+            class="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="formAddNote" (ngSubmit)="submitNote()" form class="px-6 py-5">
+        <!-- Status -->
+
+        <!-- <div class="mb-5">
+          <label for="isApproved"  class="mb-2 block text-sm font-medium text-gray-900">
+            {{ 'ADD_NOTE.FIELDS.STATUS' | translate }}
+           Approved
+          </label>
+          <input type="radio" id="isApproved" [value]="true" formControlName="isApproved" />
+        </div>
+        <div class="mb-5">
+          <label for="isApproved" class="mb-2 block text-sm font-medium text-gray-900">
+            {{ 'ADD_NOTE.FIELDS.STATUS' | translate }}
+            reject
+          </label>
+          <input type="radio" id="isApproved" [value]="false" formControlName="isApproved" />
+        </div> -->
+        <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              (click)="formAddNote.patchValue({ isApproved: true })"
+              [class.!border-emerald-500]="formAddNote.value.isApproved === true"
+              [class.!bg-emerald-50]="formAddNote.value.isApproved === true"
+              [class.!text-emerald-700]="formAddNote.value.isApproved === true"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-4 font-semibold text-gray-600 transition"
+            >
+              ✓ Approve
+            </button>
+
+            <button
+              type="button"
+              (click)="formAddNote.patchValue({ isApproved: false })"
+              [class.!border-red-500]="formAddNote.value.isApproved === false"
+              [class.!bg-red-50]="formAddNote.value.isApproved === false"
+              [class.!text-red-700]="formAddNote.value.isApproved === false"
+              class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-4 py-4 font-semibold text-gray-600 transition"
+            >
+              ✕ Reject
+            </button>
+          </div>
+        <!-- Note -->
+        <div class="mb-5">
+          <label for="note" class="mb-2 block text-sm font-medium text-gray-900">
+            {{ 'ADD_NOTE.FIELDS.NOTE' | translate }}
+          </label>
+
+          <textarea
+            id="note"
+            formControlName="notes"
+            rows="2"
+            [placeholder]="'ADD_NOTE.PLACEHOLDERS.NOTE' | translate"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500 resize-none"
+          >
+          </textarea>
+        </div>
+        <!-- Actions -->
+        <div class="flex items-center justify-end gap-3 border-t border-gray-200 pt-5">
+          <button
+            type="button"
+            (click)="closeAddNoteModal()"
+            class="rounded-lg cursor-pointer border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-100"
+          >
+            {{ 'ADD_NOTE.ACTIONS.CANCEL' | translate }}
+          </button>
+
+          <button
+            type="submit"
+            class="rounded-lg cursor-pointer bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+          >
+            {{ 'ADD_NOTE.ACTIONS.ADD' | translate }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

@@ -1,0 +1,85 @@
+
+<nav class="fixed top-0 start-0 z-50 w-full border-b border-gray-200 bg-white shadow-sm">
+  <div class="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between p-4">
+
+    <!-- 1. Logo + Project Name -->
+    <a routerLink="/dashboard" class="flex items-center gap-3">
+      <!-- <img
+        src="https://flowbite.com/docs/images/logo.svg"
+        class="h-8 w-8"
+        alt="Project Logo"
+      />
+
+      <span class="text-xl font-bold text-gray-800 whitespace-nowrap">
+        Pending-Key
+      </span> -->
+      <img src="	https://waiyak.ahmed-ayman.me/brand/waiyak-lockup-horizontal-primary.svg" class="w-[150px]" name="waiyak"/>
+
+    </a>
+
+    <!-- 2. User + Language -->
+    <div class="flex items-center gap-3">
+
+      <!-- Language Dropdown -->
+        <!-- <app-btnlang></app-btnlang> -->
+      <!-- User Dropdown -->
+      <div class="relative">
+        <button
+          type="button"
+          data-dropdown-toggle="user-dropdown"
+          class="flex items-center cursor-pointer gap-2 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+         <i class="fa-solid fa-gear"></i>
+         </span>
+         <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+        </button>
+
+        <div
+          id="user-dropdown"
+          class="z-50 hidden absolute end-0 top-full mt-2 w-48 rounded-lg border border-gray-200 bg-white shadow-lg"
+        >
+          <div class="border-b border-gray-100 px-4 py-3">
+            <p class="text-sm font-semibold text-gray-800">
+              {{userName}}
+            </p>
+            <p class="truncate text-sm text-gray-500">
+              {{usertype}}
+            </p>
+          </div>
+
+          <ul class="p-2 text-sm text-gray-700">
+            <!-- <li>
+              <a
+                routerLink="/dashboard"
+                class="block rounded-md px-3 py-2 hover:bg-gray-100"
+              >
+                Dashboard
+              </a>
+            </li> -->
+
+            <li>
+              <a
+                routerLink="/change-password"
+                class="block rounded-md px-3 py-2 hover:bg-gray-100"
+              >
+                Change Password
+              </a>
+            </li>
+
+            <li>
+              <button
+              (click)="logout()"
+                type="button"
+                class="w-full cursor-pointer rounded-md px-3 py-2 text-start text-red-600 hover:bg-red-50"
+              >
+                Sign out
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</nav>

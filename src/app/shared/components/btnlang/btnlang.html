@@ -1,0 +1,40 @@
+
+
+<div class="relative">
+        <button
+          type="button"
+          data-dropdown-toggle="language-dropdown"
+          class="inline-flex items-center cursor-pointer gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+        >
+          <i class="fa-solid fa-globe"></i>
+          <span>English</span>
+          <i class="fa-solid fa-chevron-down text-xs"></i>
+        </button>
+
+        <div
+          id="language-dropdown"
+          class="z-50 hidden absolute end-0 top-full mt-2 w-36 rounded-lg border border-gray-200 bg-white shadow-lg"
+        >
+          <ul class="p-2 text-sm text-gray-700">
+            <li>
+              <button
+              (click)="chang('en')"
+                type="button"
+                class="w-full cursor-pointer rounded-md px-3 py-2 text-start hover:bg-gray-100"
+              >
+                English
+              </button>
+            </li>
+
+            <li>
+              <button
+                type="button"
+                (click)="chang('ar')"
+                class="w-full cursor-pointer rounded-md px-3 py-2 text-start hover:bg-gray-100"
+              >
+                العربية
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>

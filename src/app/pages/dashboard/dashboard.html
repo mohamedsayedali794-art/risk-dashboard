@@ -1,0 +1,270 @@
+
+  <!-- Sidebar -->
+<!-- <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white">
+  Logo
+  <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-white">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div>
+    <div>
+      <h2 class="text-xl font-bold text-slate-900">Risk-Dashbord</h2>
+      <p class="text-xs text-slate-400">Management System</p>
+    </div>
+  </div>
+
+  Navigation
+  <div class="flex-1 space-y-2 px-4 py-6">
+    <p class="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Main Menu</p>
+    <a
+      routerLink="/pending-clients"
+      routerLinkActive="bg-blue-50 text-blue-700"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+    >
+      <i class="fa-solid fa-users w-5"></i>
+      All Pending Clients
+    </a>
+     <a
+      routerLink="/"
+      routerLinkActive="bg-blue-50 text-blue-700"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+    >
+      <i class="fa-solid fa-users w-5"></i>
+      All Pending Request
+    </a>
+
+
+    <a
+      routerLink="/for-limit"
+      routerLinkActive="bg-blue-50 text-blue-700"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+    >
+      <i class="fa-solid fa-file-lines w-5"></i>
+      full limit
+    </a>
+
+    <a
+      routerLink="/instance"
+      routerLinkActive="bg-blue-50 text-blue-700"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+    >
+      <i class="fa-solid fa-user-check w-5"></i>
+      instant limit
+    </a>
+    <a
+      routerLink="/corporate"
+      routerLinkActive="bg-blue-50 text-blue-700"
+      class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+    >
+      <i class="fa-solid fa-chart-pie w-5"></i>
+     Corporate clients 
+    </a>
+  </div>
+
+  Sign Out
+  <div class="border-t border-slate-100 p-4">
+    <button
+      type="button"
+      (click)="logout()"
+      class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+    >
+      <i class="fa-solid fa-right-from-bracket w-5"></i>
+      Sign Out
+    </button>
+  </div>
+</aside> -->
+  
+<!-- Navigation -->
+ <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-slate-200 bg-white">
+  <!-- Logo -->
+  <div class="flex h-20 items-center gap-3 border-b border-slate-100 px-6">
+    <!-- <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-700 text-white">
+      <i class="fa-solid fa-shield-halved"></i>
+    </div> -->
+    <img src="	https://waiyak.ahmed-ayman.me/brand/waiyak-lockup-horizontal-primary.svg" class="w-[150px]" name="waiyak"/>
+    <div>
+      <!-- <h2 class="text-xl font-bold text-slate-900">Risk-Dashboard</h2>
+      <p class="text-xs text-slate-400">Management System</p> -->
+    </div>
+  </div>
+  <nav class="flex-1 space-y-1 overflow-y-auto px-4 py-6">
+  <p class="mb-4 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Main Menu</p>
+
+  <!-- ===== All Pending Clients (فيها اتنين) ===== -->
+  <details name="menu" class="group">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 group-open:bg-slate-50 [&::-webkit-details-marker]:hidden"
+    >
+      <i class="fa-solid fa-users w-5"></i>
+      <span class="flex-1">All Pending Clients</span>
+      <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200 group-open:rotate-180"></i>
+    </summary>
+
+    <div class="ms-9 mt-1 space-y-1 border-s border-slate-200 ps-3">
+      <a
+        routerLink="/pending-clients"
+        routerLinkActive="bg-blue-50 text-blue-700"
+        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-800"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
+        Pending On Client
+      </a>
+
+      <a
+        routerLink="/corporate"
+        routerLinkActive="bg-blue-50 text-blue-700"
+        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-800"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
+        Corporate clients
+      </a>
+    </div>
+  </details>
+
+  <!-- ===== All Pending Request (فيها اتنين) ===== -->
+  <details name="menu" class="group">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 group-open:bg-slate-50 [&::-webkit-details-marker]:hidden"
+    >
+      <i class="fa-solid fa-inbox w-5"></i>
+      <span class="flex-1">All Pending Requests</span>
+      <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200 group-open:rotate-180"></i>
+    </summary>
+
+    <div class="ms-9 mt-1 space-y-1 border-s border-slate-200 ps-3">
+      <a
+        routerLink="/pending-requests/new"
+        routerLinkActive="bg-blue-50 text-blue-700"
+        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-800"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
+        auto loan requests
+      </a>
+
+      <a
+        routerLink="/pending-requests/in-review"
+        routerLinkActive="bg-blue-50 text-blue-700"
+        class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-800"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-current opacity-60"></span>
+        unions requests
+      </a>
+    </div>
+  </details>
+
+  <!-- ===== باقي اللينكات العادية ===== -->
+  <a
+    routerLink="/for-limit"
+    routerLinkActive="bg-blue-50 text-blue-700"
+    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+  >
+    <i class="fa-solid fa-file-lines w-5"></i>
+    full limit
+  </a>
+
+  <a
+    routerLink="/instance"
+    routerLinkActive="bg-blue-50 text-blue-700"
+    class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+  >
+    <i class="fa-solid fa-user-check w-5"></i>
+    instant limit
+  </a>
+  
+</nav>
+<div class="border-t border-slate-100 p-4">
+    <button
+      type="button"
+      (click)="logout()"
+      class="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+    >
+      <i class="fa-solid fa-right-from-bracket w-5"></i>
+      Sign Out
+    </button>
+  </div>
+ </aside>
+
+   
+   <!--  -->
+ <main class="ms-64 p-4 md:p-6">
+
+  <!-- Statistics: كروت صغيرة، 2 في الصف على التابلت و4 على الشاشات الكبيرة -->
+  <div class="mb-6 grid grid-cols-2 gap-3 ">
+
+    <!-- All Pending -->
+    <div routerLink="/pending-clients" class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+      <p class="truncate text-xs font-medium text-slate-500">
+        {{ 'PENDING.CARDS.ALL' | translate }}
+        {{totalCount()}}
+      </p>
+
+      <div class="mt-2 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-900"></h2>
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-sm text-blue-700">
+          <i class="fa-solid fa-users"></i>
+        </div>
+      </div>
+
+      <p class="mt-1.5 truncate text-[11px] text-slate-400">
+        {{ 'PENDING.CARDS.ALL_HINT' | translate }}
+      </p>
+    </div>
+
+    <!-- Pending On Clients -->
+    <div routerLink="/for-limit" class="rounded-lg cursor-pointer border border-slate-200 bg-white p-4 shadow-sm">
+      <p class="truncate  text-xs font-medium text-slate-500">
+       full limit
+      </p>
+
+      <div class="mt-2 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-900"></h2>
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-sm text-amber-700">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+      </div>
+
+      <p class="mt-1.5 truncate text-[11px] text-slate-400">
+        {{ 'PENDING.CARDS.ON_CLIENT_HINT' | translate }}
+      </p>
+    </div>
+
+    <!-- Pending On Risk -->
+    <div  routerLink="/instance" class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+      <p class="truncate text-xs font-medium text-slate-500">
+        instant limit
+      </p>
+
+      <div class="mt-2 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-900"></h2>
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-sm text-emerald-700">
+          <i class="fa-solid fa-circle-plus"></i>
+        </div>
+      </div>
+
+      <p class="mt-1.5 truncate text-[11px] text-slate-400">
+        {{ 'PENDING.CARDS.ON_RISK_HINT' | translate }}
+      </p>
+    </div>
+
+    <!-- الكارت الرابع -->
+    <div routerLink="/corporate" class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+      <p class="truncate text-xs font-medium text-slate-500">
+        Corporate clients
+      </p>
+
+      <div class="mt-2 flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-slate-900"></h2>
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-50 text-sm text-purple-700">
+          <i class="fa-solid fa-chart-pie"></i>
+        </div>
+      </div>
+
+      <p class="mt-1.5 truncate text-[11px] text-slate-400">
+        {{ 'PENDING.CARDS.ON_RISK_HINT' | translate }}
+      </p>
+    </div>
+
+  </div>
+
+  <!-- باقي الصفحة (الجدول) هنا -->
+</main>
+

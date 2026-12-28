@@ -1,0 +1,153 @@
+{
+     "LOGIN": {
+    "WELCOME_BACK": "أهلاً بعودتك",
+    "SUBTITLE": "سجّل الدخول للوصول إلى مساحة العمل الخاصة بك.",
+    "WORK_EMAIL": "البريد الإلكتروني للعمل",
+    "EMAIL_PLACEHOLDER": "name@company.com",
+    "PASSWORD": "كلمة المرور",
+    "PASSWORD_PLACEHOLDER": "أدخل كلمة المرور",
+    "FORGOT_PASSWORD": "هل نسيت كلمة المرور؟",
+    "REMEMBER_ME": "تذكرني",
+    "SIGN_IN": "تسجيل الدخول",
+    "SECURITY_NOTICE": "حسابك محمي. يُسمح للموظفين المصرح لهم فقط بالوصول إلى مساحة عمل طلبات العملاء.",
+    "LANGUAGE_ENGLISH": "الإنجليزية",
+    "LANGUAGE_ARABIC": "العربية"
+  },
+  "COMMON": {
+    "SEARCH_PLACEHOLDER": "ابحث عن العملاء...",
+    "ALL_STATUSES": "كل الحالات",
+    "VIEW_DETAILS": "عرض التفاصيل",
+    "PREV": "السابق",
+    "NEXT": "التالي",
+    "NO_DATA": "لا توجد بيانات",
+    "UNKNOWN": "غير معروف"
+  },
+  "PENDING": {
+    "TITLE": "طلبات العملاء",
+    "SUBTITLE": "إدارة ومراجعة طلبات العملاء المعلقة.",
+    "BADGE": "قيد المراجعة",
+    "CARDS": {
+      "ALL": "كل الطلبات المعلقة",
+      "ALL_HINT": "في انتظار الإجراء",
+      "ON_CLIENT": "معلقة على العميل",
+      "ON_CLIENT_HINT": "قيد المراجعة حالياً",
+      "ON_RISK": "معلقة على المخاطر",
+      "ON_RISK_HINT": "تم تقديمها مؤخراً"
+    },
+    "TABLE": {
+      "TITLE": "كل العملاء المعلقين",
+      "SUBTITLE": "راجع بيانات العملاء وأدر الطلبات.",
+      "REQUEST_ID": "رقم الطلب",
+      "CLIENT": "العميل",
+      "LAST_ACTION_BY": "آخر إجراء بواسطة",
+      "SUBMITTED_DATE": "تاريخ التقديم",
+      "STATUS": "الحالة",
+      "ACTION": "الإجراء"
+    },
+    "PAGINATION": {
+      "SUMMARY": "صفحة {{page}} من {{pages}} — {{count}} طلب",
+      "SHOWING": "عرض الطلبات"
+    },
+    "FOOTER": "إدارة طلبات العملاء"
+  },
+  "STATUS": {
+    "PENDING_ON_CLIENT": "في انتظار العميل",
+    "PENDING_ON_RISK": "في انتظار المخاطر"
+  },
+   "CLIENT_DETAILS": {
+    "BACK_TO_LIST": "العودة إلى القائمة",
+    "TITLE": "تفاصيل العميل",
+    "SUBTITLE": "راجع معلومات العميل وأضف أسئلة حول هذا الطلب.",
+
+    "CLIENT_INFORMATION": "معلومات العميل",
+    "HISTORY": "السجل",
+
+    "CLIENT_NAME": "اسم العميل",
+    "REQUEST_ID": "معرف الطلب",
+    "NATIONAL_ID": "الرقم القومي",
+    "FORM_LIMIT": "حد النموذج",
+    "STATUS": "الحالة",
+    "NATIONAL_ID_FRONT_IMG": "صورة الوجه الأمامي للرقم القومي",
+
+    "PENDING_RISK": "المخاطر المعلقة",
+    "DOCUMENT": "المستند",
+    "UPDATED_AT": "آخر تحديث",
+    "DETAILS": "التفاصيل",
+    "ADD_NOTE": "إضافة ملاحظة",
+    "ADD_QUESTION": "إضافة سؤال"
+  },
+   "QUESTIONNAIRE": {
+    "TITLE": "الاستبيان",
+    "ADD_NOTE": "إضافة ملاحظة",
+    "IMAGES": "الصور",
+    "UPDATED_AT": "آخر تحديث",
+    "UPLOAD_STATUS_NAME": "حالة رفع المستند",
+    "NOTES": "الملاحظات",
+    "DOCUMENT_NAME": "اسم المستند",
+    "VIEW": "عرض"
+  },
+  "ADD_QUESTION": {
+    "OPEN_BUTTON": "إضافة سؤال",
+    "TITLE": "إضافة سؤال مخصص",
+    "SUBTITLE": "أنشئ سؤالاً لهذا العميل.",
+    
+      "QUESTION_TEXT": "نص السؤال",
+      "ANSWER_TYPE": "نوع الإجابة",
+      "ANSWER_TEXT": "نص الإجابة",
+      "WEIGHT": "الوزن"
+    },
+    "PLACEHOLDERS": {
+      "QUESTION_TEXT": "اكتب السؤال...",
+      "ANSWER_TYPE": "اختر نوع الإجابة...",
+      "ANSWER_TEXT": "مثال: رفع ملف",
+      "DOC_NAME": "مثال: شهادة المرتب",
+      "DOC_DESCRIPTION": "وصف مختصر"
+    },
+    "DOCUMENT_TYPE": {
+      "TITLE": "نوع المستند",
+      "NAME": "الاسم",
+      "DESCRIPTION": "الوصف",
+      "REQUIRED": "مستند إلزامي"
+    },
+    "ERRORS": {
+      "QUESTION_TEXT_REQUIRED": "نص السؤال مطلوب.",
+      "ANSWER_TYPE_REQUIRED": "نوع الإجابة مطلوب.",
+      "ANSWER_TEXT_REQUIRED": "نص الإجابة مطلوب.",
+      "DOC_NAME_REQUIRED": "اسم المستند مطلوب.",
+      "DOC_DESCRIPTION_REQUIRED": "وصف المستند مطلوب.",
+      "SAVE_FAILED": "تعذر حفظ السؤال. حاول مرة أخرى."
+    },
+    "ACTIONS": {
+      "SAVE": "حفظ السؤال",
+      "SAVING": "جارٍ الحفظ...",
+      "CANCEL": "إلغاء",
+      "CLOSE": "إغلاق",
+       "SUCCESS": "تمت إضافة السؤال بنجاح."
+    },
+    "ADD_NOTE": {
+    "TITLE": "إضافة ملاحظة",
+    "SUBTITLE": "أضف ملاحظة وحدّث حالة العميل.",
+    "FIELDS": {
+      "NOTE": "الملاحظة",
+      "STATUS": "الحالة",
+      "ONBOARDING_ID": "رقم الطلب"
+    },
+    "PLACEHOLDERS": {
+      "NOTE": "اكتب ملاحظتك هنا...",
+      "STATUS": "اختر الحالة"
+    },
+    "ERRORS": {
+      "NOTE_REQUIRED": "الملاحظة مطلوبة.",
+      "STATUS_REQUIRED": "من فضلك اختر الحالة.",
+      "SAVE_FAILED": "تعذرت إضافة الملاحظة. حاول مرة أخرى."
+    },
+    "ACTIONS": {
+      "ADD": "إضافة ملاحظة",
+      "ADDING": "جارٍ الإضافة...",
+      "CANCEL": "إلغاء",
+      "CLOSE": "إغلاق"
+    },
+    "SUCCESS": "تمت إضافة الملاحظة بنجاح."
+  }
+   
+  }
