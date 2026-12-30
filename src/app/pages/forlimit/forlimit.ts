@@ -62,7 +62,6 @@ export class Forlimit implements OnInit {
 
   changeStatus(e:Event){
   const value = (e.target as HTMLSelectElement).value;
-
   if (value === '') {
     this.selectedStatus.set(null);
     this.Clients.set(this.allClients());

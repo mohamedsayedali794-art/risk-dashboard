@@ -284,17 +284,6 @@
 
       <!-- Form -->
       <form form class="px-6 py-5" [formGroup]="formMaker" (ngSubmit)="AddTomaker()">
-        <!-- <div class="mb-5">
-         <label>
-          <input type="radio" formControlName="isApproved" [value]="true" />
-          Approve
-        </label>
-
-        <label>
-          <input type="radio" formControlName="isApproved" [value]="false" />
-          Reject
-        </label>
-       </div> -->
         <div class="grid grid-cols-2 gap-3">
           <button
             type="button"
@@ -326,7 +315,7 @@
             type="number"
             formControlName="proposedLimit"
             class="block w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2.5 text-sm text-gray-600 cursor-not-allowed"
-            placeholder="Enter proposed limit"
+            placeholder="Enter proposed limit......"
           />
         </div>
         <!-- Note -->
@@ -340,11 +329,11 @@
             id="note"
             rows="2"
             formControlName="notes"
-            placeholder="ADD_NOTE.PLACEHOLDERS.NOTE"
+            placeholder="ADD_NOTE........"
             class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-3 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500 resize-none"
           >
           </textarea>
-        </div>
+        </div>  
 
         <!-- Actions -->
         <div class="flex items-center justify-end gap-3 border-t border-gray-200 pt-5">
